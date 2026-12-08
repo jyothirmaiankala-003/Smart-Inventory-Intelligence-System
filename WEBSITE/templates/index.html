@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Inventory Intelligence System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eef2ff, #f8fafc, #ecfeff);
+            color: #1f2937;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 240px;
+            height: 100vh;
+            background: linear-gradient(180deg, #172554, #312e81, #1e1b4b);
+            color: white;
+            padding: 25px 15px;
+            box-shadow: 4px 0 20px rgba(30, 41, 59, 0.15);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        .menu {
+            list-style: none;
+        }
+
+        .menu li {
+            margin: 15px 0;
+        }
+
+        .menu a {
+            display: block;
+            color: #e0e7ff;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .menu a:hover {
+            background: linear-gradient(90deg, #3b82f6, #6366f1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 240px;
+            padding: 35px;
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            color: #172554;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .date {
+            background: linear-gradient(135deg, #ffffff, #e0e7ff);
+            padding: 13px 20px;
+            border-radius: 12px;
+            color: #3730a3;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.12);
+        }
+
+        /* SUMMARY CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid #3b82f6;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .card .number {
+            font-size: 29px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .card p {
+            margin-top: 9px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .card:nth-child(1) {
+            border-left-color: #3b82f6;
+            background: linear-gradient(135deg, #ffffff, #eff6ff);
+        }
+
+        .card:nth-child(2) {
+            border-left-color: #8b5cf6;
+            background: linear-gradient(135deg, #ffffff, #f5f3ff);
+        }
+
+        .card:nth-child(3) {
+            border-left-color: #06b6d4;
+            background: linear-gradient(135deg, #ffffff, #ecfeff);
+        }
+
+        .card:nth-child(4) {
+            border-left-color: #10b981;
+            background: linear-gradient(135deg, #ffffff, #ecfdf5);
+        }
+
+        .card:nth-child(5) {
+            border-left-color: #f59e0b;
+            background: linear-gradient(135deg, #ffffff, #fffbeb);
+        }
+
+        .card:nth-child(6) {
+            border-left-color: #ef4444;
+            background: linear-gradient(135deg, #ffffff, #fef2f2);
+        }
+
+        /* SECTION */
+
+        .section-title {
+            margin-bottom: 20px;
+            color: #172554;
+            font-size: 22px;
+        }
+
+        /* MODULES */
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .module {
+            background: white;
+            padding: 27px;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+            transition: 0.3s;
+            border-top: 5px solid #3b82f6;
+        }
+
+        .module:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .module h3 {
+            margin-bottom: 13px;
+            font-size: 19px;
+        }
+
+        .module p {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        /* INDIVIDUAL MODULE COLORS */
+
+        .demand {
+            border-top-color: #2563eb;
+            background: linear-gradient(135deg, #ffffff, #eff6ff);
+        }
+
+        .demand h3 {
+            color: #1d4ed8;
+        }
+
+        .expiry {
+            border-top-color: #8b5cf6;
+            background: linear-gradient(135deg, #ffffff, #f5f3ff);
+        }
+
+        .expiry h3 {
+            color: #7c3aed;
+        }
+
+        .waste {
+            border-top-color: #f59e0b;
+            background: linear-gradient(135deg, #ffffff, #fffbeb);
+        }
+
+        .waste h3 {
+            color: #d97706;
+        }
+
+        .reorder {
+            border-top-color: #10b981;
+            background: linear-gradient(135deg, #ffffff, #ecfdf5);
+        }
+
+        .reorder h3 {
+            color: #059669;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            border: none;
+            color: white;
+            padding: 11px 19px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(0.92);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .blue-btn {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+        }
+
+        .purple-btn {
+            background: linear-gradient(135deg, #7c3aed, #a78bfa);
+        }
+
+        .orange-btn {
+            background: linear-gradient(135deg, #ea580c, #f59e0b);
+        }
+
+        .green-btn {
+            background: linear-gradient(135deg, #059669, #10b981);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modules {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                padding: 20px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            🏪 Smart Inventory
+        </div>
+
+        <ul class="menu">
+            <li><a href="/">🏠 Dashboard</a></li>
+            <li><a href="/forecast">📊 Demand Forecasting</a></li>
+            <li><a href="/expiry">⚠️ Expiry Risk</a></li>
+            <li><a href="/waste">🗑️ Waste Prediction</a></li>
+            <li><a href="/reorder">📦 Reorder Recommendation</a></li>
+        </ul>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <div>
+                <h1>Smart Inventory Intelligence System</h1>
+                <p>Demand, Expiry & Stock Optimization Dashboard</p>
+            </div>
+
+            <div class="date">
+                📈 Inventory Dashboard
+            </div>
+
+        </div>
+
+        <!-- SUMMARY CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>📦 Total Products</h3>
+                <div class="number">{{ total_products }}</div>
+                <p>Products in inventory</p>
+            </div>
+
+            <div class="card">
+                <h3>🏬 Total Stock</h3>
+                <div class="number">{{ total_stock }}</div>
+                <p>Total inventory units</p>
+            </div>
+
+            <div class="card">
+                <h3>🛒 Total Sales</h3>
+                <div class="number">{{ total_sales }}</div>
+                <p>Total units sold</p>
+            </div>
+
+            <div class="card">
+                <h3>📊 Predicted Demand</h3>
+                <div class="number">{{ total_forecast }}</div>
+                <p>Forecasted demand for next 7 days</p>
+            </div>
+
+            <div class="card">
+                <h3>⚠️ Expiry Risk</h3>
+                <div class="number">{{ expiry_risk_count }}</div>
+                <p>Products at risk</p>
+            </div>
+
+            <div class="card">
+                <h3>🔔 Reorder Alerts</h3>
+                <div class="number">{{ reorder_alert_count }}</div>
+                <p>Products requiring reorder</p>
+            </div>
+
+        </div>
+
+        <!-- MODULES -->
+
+        <h2 class="section-title">
+            ✨ Inventory Intelligence Modules
+        </h2>
+
+        <div class="modules">
+
+            <!-- DEMAND FORECASTING -->
+
+            <div class="module demand">
+                <h3>📊 Demand Forecasting</h3>
+
+                <p>
+                    Predict future product demand using historical
+                    sales data and machine learning.
+                </p>
+
+                <a href="/forecast" class="btn blue-btn">
+                    View Forecast →
+                </a>
+            </div>
+
+            <!-- EXPIRY RISK -->
+
+            <div class="module expiry">
+                <h3>⚠️ Expiry Risk Prediction</h3>
+
+                <p>
+                    Identify products that may remain unsold
+                    before their expiry date.
+                </p>
+
+                <a href="{{ url_for('expiry_page') }}" class="btn purple-btn">
+                    Check Expiry Risk →
+                </a>
+            </div>
+
+            <!-- WASTE PREDICTION -->
+
+            <div class="module waste">
+                <h3>🗑️ Waste Prediction</h3>
+
+                <p>
+                    Estimate potential inventory waste based on
+                    stock levels, demand and expiry information.
+                </p>
+
+                <a href="{{ url_for('waste_page') }}" class="btn orange-btn">
+                    Check Waste Prediction →
+                </a>
+            </div>
+
+            <!-- REORDER RECOMMENDATION -->
+
+            <div class="module reorder">
+                <h3>📦 Reorder Recommendation</h3>
+
+                <p>
+                    Recommend suitable reorder quantities based
+                    on predicted future demand.
+                </p>
+
+                <a href="{{ url_for('reorder_page') }}" class="btn green-btn">
+                    Reorder Recommendation →
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
